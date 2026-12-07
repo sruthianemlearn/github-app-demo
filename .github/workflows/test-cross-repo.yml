@@ -1,4 +1,4 @@
-name: Test cross-repo access
+name: Test GitHub App access
 
 on:
   workflow_dispatch:
@@ -6,12 +6,24 @@ on:
 jobs:
   test-access:
     runs-on: ubuntu-latest
+
     steps:
-       - name: Read private repository using GITHUB_TOKEN
-         env:
-            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-         run: |
-           curl -i \
-           -H "Authorization: Bearer $GH_TOKEN" \
-           -H "Accept: application/vnd.github+json" \
+      - name: Generate GitHub App installation token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: sruthianemlearn
+          repositories: helm-config-demo
+          permission-contents: read
+
+      - name: Read private repository using GitHub App token
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          curl -i \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/sruthianemlearn/helm-config-demo/contents/values.yaml
+
