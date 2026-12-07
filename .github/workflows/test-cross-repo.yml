@@ -8,8 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Try reading values.yaml from helm-config-demo
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh api repos/sruthianemlearn/helm-config-demo/contents/values.yaml
 
