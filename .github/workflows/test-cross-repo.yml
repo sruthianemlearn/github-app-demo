@@ -7,7 +7,11 @@ jobs:
   test-access:
     runs-on: ubuntu-latest
     steps:
-      - name: Try reading values.yaml from helm-config-demo
-        run: |
-          curl -s https://api.github.com/repos/sruthianemlearn/helm-config-demo/contents/values.yaml
-
+       - name: Read private repository using GITHUB_TOKEN
+         env:
+            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
+           curl -i \
+           -H "Authorization: Bearer $GH_TOKEN" \
+           -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/sruthianemlearn/helm-config-demo/contents/values.yaml
