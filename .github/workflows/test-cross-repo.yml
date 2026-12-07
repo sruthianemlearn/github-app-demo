@@ -9,5 +9,5 @@ jobs:
     steps:
       - name: Try reading values.yaml from helm-config-demo
         run: |
-          gh api repos/sruthianemlearn/helm-config-demo/contents/values.yaml
+          curl -s https://api.github.com/repos/sruthianemlearn/helm-config-demo/contents/values.yaml
 
